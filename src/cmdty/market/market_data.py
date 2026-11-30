@@ -7,6 +7,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from .curves import flat_discount_factor
 from .dates import to_ql_date
+from .vol import VolSurface
 
 # =============================================================================
 # 1. Quote
@@ -41,6 +42,7 @@ class MarketData(BaseModel):
     quotes: dict[str, Quote]
     correlations: dict[tuple[str, str], float] = Field(default_factory=dict)
     fixings: dict[str, dict[Any, float]] = Field(default_factory=dict)  # published settlements
+    vol_surfaces: dict[str, VolSurface] = Field(default_factory=dict)  # smile; else Quote.vol, flat
 
     _to_date = field_validator("today", mode="before")(to_ql_date)
 
@@ -69,7 +71,13 @@ class MarketData(BaseModel):
         return self.quote(underlying).forward
 
     def vol(self, underlying: str) -> float:
+        """ATM / flat vol of the quote."""
         return self.quote(underlying).vol
+
+    def vol_at(self, underlying: str, strike: float, expiry: ql.Date) -> float:
+        """Implied vol for one strike and expiry: from the surface if there is one, else flat."""
+        surface = self.vol_surfaces.get(underlying)
+        return surface.vol(self.today, expiry, strike) if surface else self.vol(underlying)
 
     def corr(self, a: str, b: str) -> float:
         """Symmetric lookup; 1 for the same underlying."""
@@ -107,7 +115,10 @@ class MarketData(BaseModel):
         """Copy with the vol of one underlying moved by h (0.01 = 1 vol point)."""
         q = self.quote(underlying)
         quotes = {**self.quotes, underlying: Quote(q.forward, q.vol + h)}
-        return self.model_copy(update={"quotes": quotes})
+        surfaces = dict(self.vol_surfaces)
+        if underlying in surfaces:
+            surfaces[underlying] = surfaces[underlying].shifted(h)
+        return self.model_copy(update={"quotes": quotes, "vol_surfaces": surfaces})
 
     def bump_corr(self, a: str, b: str, h: float) -> "MarketData":
         """Copy with the correlation between a and b moved by h."""

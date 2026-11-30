@@ -5,7 +5,7 @@ from typing import Any
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from .instruments.apo import APO
-from .instruments.vanilla import VanillaOption
+from .instruments.vanilla import FuturesOption
 from .market.market_data import MarketData
 from .models import MODELS, black76
 from .risk.greeks import GreekCalculator, Greeks, SpreadGreekCalculator
@@ -29,22 +29,22 @@ class Pricer(BaseModel):
         return v
 
     # --- pricing ---
-    def expected_payoff(self, instrument: APO | VanillaOption) -> float:
+    def expected_payoff(self, instrument: APO | FuturesOption) -> float:
         """Undiscounted, $/bbl. Vanillas: Black-76 (Bachelier if model="bachelier")."""
-        if isinstance(instrument, VanillaOption):
+        if isinstance(instrument, FuturesOption):
             return black76.expected_payoff(instrument, self.market,
                                            normal=self.model == "bachelier")
         return MODELS[self.model](instrument, self.market, **self.model_kwargs)
 
-    def discount_factor(self, instrument: APO | VanillaOption) -> float:
+    def discount_factor(self, instrument: APO | FuturesOption) -> float:
         """Market curve read at the trade's pay date; 1 if futures-style margined."""
         if instrument.premium_style == "futures_style":
             return 1.0
-        day_counter = (instrument.day_counter if isinstance(instrument, VanillaOption)
+        day_counter = (instrument.day_counter if isinstance(instrument, FuturesOption)
                        else instrument.schedule.day_counter)
         return self.market.discount_factor(instrument.pay_date, day_counter)
 
-    def pv(self, instrument: APO | VanillaOption) -> float:
+    def pv(self, instrument: APO | FuturesOption) -> float:
         """Present value, $/bbl. Zero once the payoff has been paid."""
         if self.market.today > instrument.pay_date:
             return 0.0

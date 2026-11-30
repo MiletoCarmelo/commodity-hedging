@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 from .instruments.types import OptionType
-from .instruments.vanilla import VanillaOption
+from .instruments.vanilla import FuturesOption
 from .portfolio import Trade
 
 if TYPE_CHECKING:  # avoid a circular import, only for type hints
@@ -23,7 +23,7 @@ if TYPE_CHECKING:  # avoid a circular import, only for type hints
 def option(name: str, underlying: str, contract: str, expiry: str, strike: float,
            option_type: str, size: float) -> Trade:
     """One vanilla option as a trade. size in bbl, negative = sold."""
-    return Trade(id=name, instrument=VanillaOption(
+    return Trade(id=name, instrument=FuturesOption(
         underlying=underlying, contract=contract, expiry=expiry, strike=strike,
         option_type=OptionType(option_type), quantity=size))
 

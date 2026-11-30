@@ -11,7 +11,7 @@ from typing import Any
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from .instruments import APO, VanillaOption
+from .instruments import APO, FuturesOption
 from .market.calendars import joint_exchange_calendar
 
 # =============================================================================
@@ -26,9 +26,9 @@ def _build_apo(terms: dict[str, Any]) -> APO:
     return APO.model_validate({**terms, "schedule": schedule})
 
 
-def _build_vanilla(terms: dict[str, Any]) -> VanillaOption:
+def _build_vanilla(terms: dict[str, Any]) -> FuturesOption:
     """Vanilla option on a futures contract, expiry as 'YYYY-MM-DD'."""
-    return VanillaOption.model_validate(terms)
+    return FuturesOption.model_validate(terms)
 
 
 TRADE_TYPES: dict[str, Callable[[dict[str, Any]], Any]] = {

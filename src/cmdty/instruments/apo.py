@@ -57,7 +57,7 @@ class APO(BaseModel):
     # --- dates ---
     @property
     def pay_date(self):
-        """Payment date of the payoff (same interface as VanillaOption)."""
+        """Payment date of the payoff (same interface as FuturesOption)."""
         return self.schedule.pay_date
 
     # --- legs ---

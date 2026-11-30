@@ -12,5 +12,7 @@ from .vol import (
     implied_vol_normal,
     lognormal_to_normal_vol,
     normal_to_lognormal_vol,
+    smile,
     spread_vol,
+    VolSurface,
 )

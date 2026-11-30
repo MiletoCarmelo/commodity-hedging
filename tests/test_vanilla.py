@@ -3,7 +3,7 @@
 import QuantLib as ql
 import pytest
 
-from cmdty import MarketData, Pricer, Quote, VanillaOption
+from cmdty import MarketData, Pricer, Quote, FuturesOption
 from cmdty.models.black76 import analytic_greeks
 from cmdty.portfolio import _portfolio_from_dict
 from cmdty.risk import book_risk
@@ -20,7 +20,7 @@ def pricer():
 
 
 def vanilla(k=75.0, kind="call", qty=1.0):
-    return VanillaOption(underlying="BRENT", contract="2027-03", expiry=EXPIRY, strike=k,
+    return FuturesOption(underlying="BRENT", contract="2027-03", expiry=EXPIRY, strike=k,
                          option_type=kind, quantity=qty)
 
 
@@ -93,3 +93,31 @@ def test_collar_seagull_calendar_legs():
     legs = calendar_spread("BRENT", "2027-03", "2026-12-28", "2027-02-25", 75.0, 1.0)
     assert [x.instrument.quantity for x in legs] == [-1.0, 1.0]
     assert legs[0].instrument.expiry < legs[1].instrument.expiry
+
+
+def test_engine_matches_black_formula_and_smile():
+    import math
+    import QuantLib as ql
+    from cmdty.market import VolSurface, smile
+    from cmdty.models.black76 import analytic_greeks, expected_payoff
+    today = ql.Date(27, 11, 2026)
+    expiry = ql.Date(26, 2, 2027)
+    opt = FuturesOption(underlying="BRENT", contract="2027-03", strike=68.0,
+                        option_type="put", expiry=expiry)
+    flat = MarketData(today=today, rate=0.0, quotes={"BRENT": Quote(75.0, 0.32)})
+    t = ql.Actual365Fixed().yearFraction(today, expiry)
+    ref = ql.blackFormula(ql.Option.Put, 68.0, 75.0, 0.32 * math.sqrt(t))
+    assert abs(expected_payoff(opt, flat) - ref) < 1e-10
+    # skewed surface: the 68 put is priced at its own (higher) vol
+    strikes = [55.0, 65.0, 75.0, 85.0, 95.0]
+    vols = smile(75.0, strikes, atm=0.32, skew=-0.25)
+    surface = VolSurface(expiries=[ql.Date(26, 12, 2026), expiry, ql.Date(26, 5, 2027)],
+                         strikes=strikes, vols=[[v] * 3 for v in vols])
+    skewed = flat.model_copy(update={"vol_surfaces": {"BRENT": surface}})
+    v68 = skewed.vol_at("BRENT", 68.0, expiry)
+    assert v68 > 0.32
+    assert abs(expected_payoff(opt, skewed)
+               - ql.blackFormula(ql.Option.Put, 68.0, 75.0, v68 * math.sqrt(t))) < 1e-8
+    # vega bump moves the whole surface
+    assert abs(skewed.bump_vol("BRENT", 0.01).vol_at("BRENT", 68.0, expiry) - v68 - 0.01) < 1e-4  # interpolated in variance
+    assert analytic_greeks(opt, skewed).delta < 0

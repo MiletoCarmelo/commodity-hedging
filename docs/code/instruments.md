@@ -51,9 +51,9 @@ APOs are European. The payoff needs the whole month average, so nothing can be e
 early: it's auto-exercised at the end and paid in cash. If you want out before, you unwind
 it at its PV, which is what `Pricer.pv` gives at any date.
 
-## VanillaOption
+## FuturesOption
 
-`VanillaOption(underlying, contract, strike, option_type, quantity, expiry)`: a European option
+`FuturesOption(underlying, contract, strike, option_type, quantity, expiry)`: a European option
 on one futures contract, cash-settled at expiry. Priced with QuantLib's Black-76
 (`models/black76.py`, Bachelier if the pricer's model is `bachelier`); closed-form greeks from
 `ql.BlackCalculator` check the bump-and-reprice ones. In a portfolio YAML: `type: vanilla`.

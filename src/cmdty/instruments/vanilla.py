@@ -13,7 +13,7 @@ from ..market.dates import to_ql_date
 from .types import OptionType
 
 
-class VanillaOption(BaseModel):
+class FuturesOption(BaseModel):
     """European option on one futures contract, cash-settled at expiry."""
 
     model_config = ConfigDict(frozen=True, arbitrary_types_allowed=True, extra="forbid")
