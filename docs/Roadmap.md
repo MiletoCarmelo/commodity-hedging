@@ -69,7 +69,7 @@ Cheat sheet: [Options](Options.md).
 - [x] options on futures priced by `ql.VanillaOption` + `ql.BlackProcess` +
   `ql.AnalyticEuropeanEngine`, vol from a `ql.BlackVarianceSurface` when the market has one;
   `VanillaOption` renamed `FuturesOption` (QuantLib already has a `VanillaOption`)
-- [ ] notebook: the vol smile and skew, and what it does to collars, seagulls, risk reversals
+- [x] notebook: the vol smile and skew, and what it does to collars, seagulls, risk reversals (notebook 11)
 - [x] notebook: strategies, the view each one expresses and its greek profile (notebook 10)
 - [x] notebook: trading vol, a delta-hedged straddle, implied vs realised (notebook 09)
 - [ ] gamma and vega hedging in the bot: options as hedge instruments, then futures for delta
