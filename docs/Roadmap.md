@@ -65,6 +65,9 @@ Cheat sheet: [Options](Options.md).
 - [x] notebook: the greeks in pictures and how to hedge them: delta with futures, gamma with options (notebook 07)
 - [x] greeks playground: sliders for future price, vol and time on a hedged book, with a P&L explain (notebook 08)
 - [x] P&L explain day by day, delta re-hedged daily: gamma against theta, plus vega; realised vs implied vol (notebook 09)
+- [x] notebook: options on the crack spread, Kirk vs Monte Carlo, the refiner's put / collar / seagull on its margin, two deltas and correlation (notebook 12)
+- [ ] notebook: situation → strategy → greeks, about ten strategies, with a quiz
+- [ ] notebook: risk of an options book on the smile (vega by bucket, skew moves)
 - [ ] market data checks: stale prices, abnormal jumps, consistency between products
 - [x] options on futures priced by `ql.VanillaOption` + `ql.BlackProcess` +
   `ql.AnalyticEuropeanEngine`, vol from a `ql.BlackVarianceSurface` when the market has one;
