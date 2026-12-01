@@ -121,3 +121,17 @@ def test_engine_matches_black_formula_and_smile():
     # vega bump moves the whole surface
     assert abs(skewed.bump_vol("BRENT", 0.01).vol_at("BRENT", 68.0, expiry) - v68 - 0.01) < 1e-4  # interpolated in variance
     assert analytic_greeks(opt, skewed).delta < 0
+
+
+def test_synthetic_future_is_a_future():
+    import QuantLib as ql
+    from cmdty.models.black76 import analytic_greeks, expected_payoff
+    from cmdty.strategies import iron_condor, ratio_call_spread, synthetic_future
+    m = MarketData(today=ql.Date(27, 11, 2026), rate=0.0, quotes={"BRENT": Quote(75.0, 0.32)})
+    legs = synthetic_future("BRENT", "2027-03", "2027-02-26", 75.0, 1.0)
+    value = sum(t.instrument.quantity * expected_payoff(t.instrument, m) for t in legs)
+    delta = sum(t.instrument.quantity * analytic_greeks(t.instrument, m).delta for t in legs)
+    assert abs(value) < 1e-9 and abs(delta - 1.0) < 1e-9  # F - K at F = K, delta 1
+    assert len(iron_condor("BRENT", "2027-03", "2027-02-26", 60, 68, 82, 90, 1)) == 4
+    assert [t.instrument.quantity for t in
+            ratio_call_spread("BRENT", "2027-03", "2027-02-26", 75, 85, 1)] == [1.0, -2.0]

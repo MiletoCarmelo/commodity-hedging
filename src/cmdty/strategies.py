@@ -104,6 +104,30 @@ def calendar_spread(u: str, contract: str, near_expiry: str, far_expiry: str, k:
             option("call far", u, contract, far_expiry, k, "call", size)]
 
 
+def iron_condor(u: str, contract: str, expiry: str, k1: float, k2: float, k3: float, k4: float,
+                size: float) -> list[Trade]:
+    """Buy put K1, sell put K2, sell call K3, buy call K4 (K1 < K2 < K3 < K4): a sold strangle
+    with its wings bought, the price stays between K2 and K3."""
+    return [option("put wing", u, contract, expiry, k1, "put", size),
+            option("put", u, contract, expiry, k2, "put", -size),
+            option("call", u, contract, expiry, k3, "call", -size),
+            option("call wing", u, contract, expiry, k4, "call", size)]
+
+
+def ratio_call_spread(u: str, contract: str, expiry: str, k_low: float, k_high: float,
+                      size: float, ratio: float = 2.0) -> list[Trade]:
+    """Buy 1 call K1, sell `ratio` calls K2: a moderate rise for little or no premium, a loss
+    if the price runs far above K2."""
+    return [option("call low", u, contract, expiry, k_low, "call", size),
+            option("call high", u, contract, expiry, k_high, "call", -ratio * size)]
+
+
+def synthetic_future(u: str, contract: str, expiry: str, k: float, size: float) -> list[Trade]:
+    """Buy call K, sell put K: pays F - K at expiry, like a future (put-call parity)."""
+    return [option("call", u, contract, expiry, k, "call", size),
+            option("put", u, contract, expiry, k, "put", -size)]
+
+
 # =============================================================================
 # 3. Greeks of a position
 # =============================================================================
