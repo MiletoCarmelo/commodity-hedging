@@ -143,5 +143,11 @@ Add up the greeks of the building blocks:
 | Butterfly | +1 call K1, −2 calls K2, +1 call K3 | price stays near K2; vol down |
 | Risk reversal | buy call K2, sell put K1 | bullish, little premium; trades the skew |
 
+All fifteen at a glance: P&L at expiry with premiums, the underlying exposure dashed, the net in white,
+and the intent (bullish, bearish, move, no move) bottom right. For a hedger the label is the fear, not
+the forecast. Regenerate with `python docs/img/strategies_cheatsheet.py`.
+
+![strategies cheat sheet](img/strategies_cheatsheet.png)
+
 In oil, the same building blocks apply to spreads: an option on a crack or a calendar spread
 is the underlying, the strategy is the combination.
