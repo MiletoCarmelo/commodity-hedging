@@ -2,7 +2,7 @@
 from .calendars import EXCHANGES, available_calendars, calendar_from_holidays, exchange_calendar, joint_exchange_calendar, any_exchange_calendar, cme_calendar, nymex_calendar, ice_futures_europe_calendar, joint_calendar, business_days
 from .curves import flat_discount_factor
 from .dates import DateRange, MonthRange, to_ql_date
-from .futures import (FUTURES, contract_label, contract_symbol, expiry_date, front_contract,
+from .futures import (FUTURES, contract_label, contract_symbol, expiry_date, front_contract, front_contract_label,
                       futures_spec, month_code, nearby_contract)
 from .market_data import MarketData, Quote
 from .sources import MarketSource, SimulatedSource

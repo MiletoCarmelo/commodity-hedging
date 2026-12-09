@@ -101,3 +101,8 @@ def _front_contract(underlying: str, serial: int) -> tuple[int, int]:
 def contract_label(underlying: str, year: int, month: int) -> str:
     """Readable contract name, e.g. ('BRENT', 2027, 3) -> 'BH27'."""
     return contract_symbol(futures_spec(underlying)["symbol"], year, month)
+
+
+def front_contract_label(underlying: str, date: ql.Date) -> str:
+    """Name of the contract a fixing on `date` follows, e.g. ('HO', 8 Dec 2026) -> 'HOF27'."""
+    return contract_label(underlying, *front_contract(underlying, date))

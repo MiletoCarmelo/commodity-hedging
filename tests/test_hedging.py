@@ -5,7 +5,7 @@ import QuantLib as ql
 from cmdty import MarketData, Portfolio, Quote, load_portfolio
 from cmdty.hedging import (HedgeSettings, HedgingBot, daily_report, ladder, load_hedge_settings,
                            target_lots, trade_reasons)
-from cmdty.market import contract_label, expiry_date, front_contract
+from cmdty.market import contract_label, expiry_date, front_contract, front_contract_label
 from cmdty.risk import book_risk, contract_weights
 from cmdty.market import SimulatedSource, any_exchange_calendar
 from cmdty.pricer import Pricer
@@ -119,6 +119,8 @@ def test_front_contract_follows_the_expiry_rules():
     assert expiry_date("WTI", 2027, 5) == ql.Date(20, 4, 2027)      # 3 bd before the 25th
     assert contract_label("WTI", *front_contract("WTI", ql.Date(20, 4, 2027))) == "CLK27"
     assert contract_label("WTI", *front_contract("WTI", ql.Date(21, 4, 2027))) == "CLM27"
+    assert front_contract_label("HO", ql.Date(31, 12, 2026)) == "HOF27"  # its last trading day
+    assert front_contract_label("HO", ql.Date(4, 1, 2027)) == "HOG27"   # rolled
 
 
 def test_wti_april_average_splits_over_two_contracts():
