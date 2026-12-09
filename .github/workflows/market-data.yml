@@ -1,0 +1,39 @@
+# Download real prices from Yahoo, run the notebooks that use them, publish their HTML.
+# Start it by hand: Actions > Market data > Run workflow (works from a phone or an iPad).
+name: Market data
+
+on:
+  workflow_dispatch:
+    inputs:
+      notebooks:
+        description: "notebooks to run, space separated"
+        default: "14_cargo_pnl_explain"
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -e ".[data,notebooks]" nbconvert ipykernel
+      - name: Run the notebooks (downloads the prices on the first run)
+        working-directory: notebooks
+        run: |
+          for nb in ${{ inputs.notebooks }}; do
+            jupyter nbconvert --to notebook --execute --inplace "$nb.ipynb"
+          done
+      - name: Export to HTML
+        run: python docs/build_html.py
+      - name: Commit
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add data/market notebooks docs/html
+          git diff --cached --quiet || git commit -m "market data: real prices, notebooks and HTML"
+          git push
