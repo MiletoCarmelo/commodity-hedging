@@ -8087,12 +8087,20 @@ to the next matters.</p>
 <span class="n">HEDGE</span> <span class="o">=</span> <span class="s2">"F2"</span>  <span class="c1"># the hedge is in the future the sale will follow</span>
 <span class="n">MKT_K1</span><span class="p">,</span> <span class="n">MKT_K</span> <span class="o">=</span> <span class="n">market</span><span class="p">(</span><span class="n">COB</span><span class="p">),</span> <span class="n">market</span><span class="p">(</span><span class="n">TODAY</span><span class="p">)</span>
 <span class="n">FIXINGS</span> <span class="o">=</span> <span class="p">{</span><span class="n">d</span><span class="p">:</span> <span class="n">market</span><span class="p">(</span><span class="n">d</span><span class="p">)[</span><span class="n">factor</span><span class="p">(</span><span class="n">d</span><span class="p">)]</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">DEC</span> <span class="k">if</span> <span class="n">d</span> <span class="o">&lt;=</span> <span class="n">COB</span><span class="p">}</span>  <span class="c1"># published at COB k-1</span>
+<span class="n">F1_FIXED</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">FIXINGS</span><span class="o">.</span><span class="n">values</span><span class="p">()))</span>                     <span class="c1"># average of the fixed purchase days</span>
+
+<span class="c1"># the futures were sold day by day, at the F2 settlement of each fixing day: their average entry price</span>
+<span class="n">sold</span><span class="p">,</span> <span class="n">held</span> <span class="o">=</span> <span class="p">[],</span> <span class="mi">0</span>
+<span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">FIXINGS</span><span class="p">:</span>
+    <span class="n">sold</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">hedge_lots</span><span class="p">(</span><span class="n">d</span><span class="p">)</span> <span class="o">-</span> <span class="n">held</span><span class="p">,</span> <span class="n">market</span><span class="p">(</span><span class="n">d</span><span class="p">)[</span><span class="s2">"F2"</span><span class="p">]))</span>
+    <span class="n">held</span> <span class="o">=</span> <span class="n">hedge_lots</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
+<span class="n">F2_ENTRY</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">lots</span> <span class="o">*</span> <span class="n">px</span> <span class="k">for</span> <span class="n">lots</span><span class="p">,</span> <span class="n">px</span> <span class="ow">in</span> <span class="n">sold</span><span class="p">)</span> <span class="o">/</span> <span class="nb">sum</span><span class="p">(</span><span class="n">lots</span> <span class="k">for</span> <span class="n">lots</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">sold</span><span class="p">)</span>
 
 <span class="n">BOOK_K1</span> <span class="o">=</span> <span class="p">{</span>
     <span class="s2">"physical"</span><span class="p">:</span> <span class="p">[{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"purchase, Dec avg"</span><span class="p">,</span> <span class="s2">"qty"</span><span class="p">:</span> <span class="o">-</span><span class="n">QTY</span><span class="p">,</span> <span class="s2">"days"</span><span class="p">:</span> <span class="n">DEC</span><span class="p">},</span>
                  <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"sale, Jan avg"</span><span class="p">,</span> <span class="s2">"qty"</span><span class="p">:</span> <span class="o">+</span><span class="n">QTY</span><span class="p">,</span> <span class="s2">"days"</span><span class="p">:</span> <span class="n">JAN</span><span class="p">}],</span>
     <span class="s2">"futures"</span><span class="p">:</span> <span class="p">[{</span><span class="s2">"name"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"F2 = </span><span class="si">{</span><span class="n">F2</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"contract"</span><span class="p">:</span> <span class="n">HEDGE</span><span class="p">,</span> <span class="s2">"lots"</span><span class="p">:</span> <span class="n">hedge_lots</span><span class="p">(</span><span class="n">COB</span><span class="p">),</span>
-                 <span class="s2">"price"</span><span class="p">:</span> <span class="n">MKT_K1</span><span class="p">[</span><span class="n">HEDGE</span><span class="p">]}],</span>
+                 <span class="s2">"price"</span><span class="p">:</span> <span class="n">F2_ENTRY</span><span class="p">}],</span>
 <span class="p">}</span>
 
 <span class="n">n_fixed</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">FIXINGS</span><span class="p">)</span>
@@ -8101,15 +8109,19 @@ to the next matters.</p>
 <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">([</span>
     <span class="p">{</span><span class="s2">"position"</span><span class="p">:</span> <span class="s2">"purchase, Dec HO avg (F1)"</span><span class="p">,</span> <span class="s2">"bbl"</span><span class="p">:</span> <span class="o">-</span><span class="n">QTY</span><span class="p">,</span>
      <span class="s2">"fixed days"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">n_fixed</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">DEC</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"fixed bbl"</span><span class="p">:</span> <span class="n">fixed_buy</span><span class="p">,</span> <span class="s2">"floating bbl"</span><span class="p">:</span> <span class="o">-</span><span class="n">QTY</span> <span class="o">-</span> <span class="n">fixed_buy</span><span class="p">,</span>
+     <span class="s2">"fixed price"</span><span class="p">:</span> <span class="n">F1_FIXED</span><span class="p">,</span> <span class="s2">"floating price"</span><span class="p">:</span> <span class="n">MKT_K1</span><span class="p">[</span><span class="s2">"F1"</span><span class="p">],</span>
      <span class="s2">"pricing formula"</span><span class="p">:</span> <span class="s2">"−QTY × ( FIXED_DEC/len(DEC) · F1_fixed + (1 − FIXED_DEC/len(DEC)) · F1(t) )"</span><span class="p">},</span>
     <span class="p">{</span><span class="s2">"position"</span><span class="p">:</span> <span class="s2">"sale, Jan HO avg (F2)"</span><span class="p">,</span> <span class="s2">"bbl"</span><span class="p">:</span> <span class="n">QTY</span><span class="p">,</span>
      <span class="s2">"fixed days"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"0/</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">JAN</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"fixed bbl"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"floating bbl"</span><span class="p">:</span> <span class="n">QTY</span><span class="p">,</span>
+     <span class="s2">"fixed price"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">"floating price"</span><span class="p">:</span> <span class="n">MKT_K1</span><span class="p">[</span><span class="s2">"F2"</span><span class="p">],</span>
      <span class="s2">"pricing formula"</span><span class="p">:</span> <span class="s2">"+QTY × ( FIXED_JAN/len(JAN) · F2_fixed + (1 − FIXED_JAN/len(JAN)) · F2(t) )"</span><span class="p">},</span>
     <span class="p">{</span><span class="s2">"position"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"F2 futures (</span><span class="si">{</span><span class="n">F2</span><span class="si">}</span><span class="s2">)"</span><span class="p">,</span> <span class="s2">"bbl"</span><span class="p">:</span> <span class="n">hedge_lots</span><span class="p">(</span><span class="n">COB</span><span class="p">)</span> <span class="o">*</span> <span class="n">LOT</span><span class="p">,</span>
      <span class="s2">"fixed days"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">hedge_lots</span><span class="p">(</span><span class="n">COB</span><span class="p">)</span><span class="si">}</span><span class="s2"> lots"</span><span class="p">,</span> <span class="s2">"fixed bbl"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">"floating bbl"</span><span class="p">:</span> <span class="n">hedge_lots</span><span class="p">(</span><span class="n">COB</span><span class="p">)</span> <span class="o">*</span> <span class="n">LOT</span><span class="p">,</span>
+     <span class="s2">"fixed price"</span><span class="p">:</span> <span class="n">F2_ENTRY</span><span class="p">,</span> <span class="s2">"floating price"</span><span class="p">:</span> <span class="n">MKT_K1</span><span class="p">[</span><span class="s2">"F2"</span><span class="p">],</span>
      <span class="s2">"pricing formula"</span><span class="p">:</span> <span class="s2">"lots × LOT × (F2(t) − F2(entry))"</span><span class="p">},</span>
 <span class="p">])</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"position"</span><span class="p">)</span><span class="o">.</span><span class="n">style</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
-    <span class="p">{</span><span class="s2">"bbl"</span><span class="p">:</span> <span class="s2">"</span><span class="si">{:,.0f}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"fixed bbl"</span><span class="p">:</span> <span class="s2">"</span><span class="si">{:,.0f}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"floating bbl"</span><span class="p">:</span> <span class="s2">"</span><span class="si">{:,.0f}</span><span class="s2">"</span><span class="p">},</span> <span class="n">na_rep</span><span class="o">=</span><span class="s2">"—"</span>
+    <span class="p">{</span><span class="s2">"bbl"</span><span class="p">:</span> <span class="s2">"</span><span class="si">{:,.0f}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"fixed bbl"</span><span class="p">:</span> <span class="s2">"</span><span class="si">{:,.0f}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"floating bbl"</span><span class="p">:</span> <span class="s2">"</span><span class="si">{:,.0f}</span><span class="s2">"</span><span class="p">,</span>
+     <span class="s2">"fixed price"</span><span class="p">:</span> <span class="s2">"</span><span class="si">{:.2f}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"floating price"</span><span class="p">:</span> <span class="s2">"</span><span class="si">{:.2f}</span><span class="s2">"</span><span class="p">},</span> <span class="n">na_rep</span><span class="o">=</span><span class="s2">"—"</span>
 <span class="p">)</span><span class="o">.</span><span class="n">set_properties</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">"pricing formula"</span><span class="p">],</span> <span class="o">**</span><span class="p">{</span><span class="s2">"text-align"</span><span class="p">:</span> <span class="s2">"left"</span><span class="p">})</span>
 </pre></div>
 </div>
@@ -8124,19 +8136,21 @@ to the next matters.</p>
 <div class="jp-OutputPrompt jp-OutputArea-prompt">Out[3]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <style type="text/css">
-#T_6103a_row0_col4, #T_6103a_row1_col4, #T_6103a_row2_col4 {
+#T_ddd6f_row0_col6, #T_ddd6f_row1_col6, #T_ddd6f_row2_col6 {
   text-align: left;
 }
 </style>
-<table id="T_6103a">
+<table id="T_ddd6f">
 <thead>
 <tr>
 <th class="blank level0"> </th>
-<th class="col_heading level0 col0" id="T_6103a_level0_col0">bbl</th>
-<th class="col_heading level0 col1" id="T_6103a_level0_col1">fixed days</th>
-<th class="col_heading level0 col2" id="T_6103a_level0_col2">fixed bbl</th>
-<th class="col_heading level0 col3" id="T_6103a_level0_col3">floating bbl</th>
-<th class="col_heading level0 col4" id="T_6103a_level0_col4">pricing formula</th>
+<th class="col_heading level0 col0" id="T_ddd6f_level0_col0">bbl</th>
+<th class="col_heading level0 col1" id="T_ddd6f_level0_col1">fixed days</th>
+<th class="col_heading level0 col2" id="T_ddd6f_level0_col2">fixed bbl</th>
+<th class="col_heading level0 col3" id="T_ddd6f_level0_col3">floating bbl</th>
+<th class="col_heading level0 col4" id="T_ddd6f_level0_col4">fixed price</th>
+<th class="col_heading level0 col5" id="T_ddd6f_level0_col5">floating price</th>
+<th class="col_heading level0 col6" id="T_ddd6f_level0_col6">pricing formula</th>
 </tr>
 <tr>
 <th class="index_name level0">position</th>
@@ -8145,32 +8159,40 @@ to the next matters.</p>
 <th class="blank col2"> </th>
 <th class="blank col3"> </th>
 <th class="blank col4"> </th>
+<th class="blank col5"> </th>
+<th class="blank col6"> </th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<th class="row_heading level0 row0" id="T_6103a_level0_row0">purchase, Dec HO avg (F1)</th>
-<td class="data row0 col0" id="T_6103a_row0_col0">-200,000</td>
-<td class="data row0 col1" id="T_6103a_row0_col1">5/22</td>
-<td class="data row0 col2" id="T_6103a_row0_col2">-45,455</td>
-<td class="data row0 col3" id="T_6103a_row0_col3">-154,545</td>
-<td class="data row0 col4" id="T_6103a_row0_col4">−QTY × ( FIXED_DEC/len(DEC) · F1_fixed + (1 − FIXED_DEC/len(DEC)) · F1(t) )</td>
+<th class="row_heading level0 row0" id="T_ddd6f_level0_row0">purchase, Dec HO avg (F1)</th>
+<td class="data row0 col0" id="T_ddd6f_row0_col0">-200,000</td>
+<td class="data row0 col1" id="T_ddd6f_row0_col1">5/22</td>
+<td class="data row0 col2" id="T_ddd6f_row0_col2">-45,455</td>
+<td class="data row0 col3" id="T_ddd6f_row0_col3">-154,545</td>
+<td class="data row0 col4" id="T_ddd6f_row0_col4">150.65</td>
+<td class="data row0 col5" id="T_ddd6f_row0_col5">141.37</td>
+<td class="data row0 col6" id="T_ddd6f_row0_col6">−QTY × ( FIXED_DEC/len(DEC) · F1_fixed + (1 − FIXED_DEC/len(DEC)) · F1(t) )</td>
 </tr>
 <tr>
-<th class="row_heading level0 row1" id="T_6103a_level0_row1">sale, Jan HO avg (F2)</th>
-<td class="data row1 col0" id="T_6103a_row1_col0">200,000</td>
-<td class="data row1 col1" id="T_6103a_row1_col1">0/19</td>
-<td class="data row1 col2" id="T_6103a_row1_col2">0</td>
-<td class="data row1 col3" id="T_6103a_row1_col3">200,000</td>
-<td class="data row1 col4" id="T_6103a_row1_col4">+QTY × ( FIXED_JAN/len(JAN) · F2_fixed + (1 − FIXED_JAN/len(JAN)) · F2(t) )</td>
+<th class="row_heading level0 row1" id="T_ddd6f_level0_row1">sale, Jan HO avg (F2)</th>
+<td class="data row1 col0" id="T_ddd6f_row1_col0">200,000</td>
+<td class="data row1 col1" id="T_ddd6f_row1_col1">0/19</td>
+<td class="data row1 col2" id="T_ddd6f_row1_col2">0</td>
+<td class="data row1 col3" id="T_ddd6f_row1_col3">200,000</td>
+<td class="data row1 col4" id="T_ddd6f_row1_col4">—</td>
+<td class="data row1 col5" id="T_ddd6f_row1_col5">140.65</td>
+<td class="data row1 col6" id="T_ddd6f_row1_col6">+QTY × ( FIXED_JAN/len(JAN) · F2_fixed + (1 − FIXED_JAN/len(JAN)) · F2(t) )</td>
 </tr>
 <tr>
-<th class="row_heading level0 row2" id="T_6103a_level0_row2">F2 futures (HOG27)</th>
-<td class="data row2 col0" id="T_6103a_row2_col0">-45,000</td>
-<td class="data row2 col1" id="T_6103a_row2_col1">-45 lots</td>
-<td class="data row2 col2" id="T_6103a_row2_col2">—</td>
-<td class="data row2 col3" id="T_6103a_row2_col3">-45,000</td>
-<td class="data row2 col4" id="T_6103a_row2_col4">lots × LOT × (F2(t) − F2(entry))</td>
+<th class="row_heading level0 row2" id="T_ddd6f_level0_row2">F2 futures (HOG27)</th>
+<td class="data row2 col0" id="T_ddd6f_row2_col0">-45,000</td>
+<td class="data row2 col1" id="T_ddd6f_row2_col1">-45 lots</td>
+<td class="data row2 col2" id="T_ddd6f_row2_col2">—</td>
+<td class="data row2 col3" id="T_ddd6f_row2_col3">-45,000</td>
+<td class="data row2 col4" id="T_ddd6f_row2_col4">149.60</td>
+<td class="data row2 col5" id="T_ddd6f_row2_col5">140.65</td>
+<td class="data row2 col6" id="T_ddd6f_row2_col6">lots × LOT × (F2(t) − F2(entry))</td>
 </tr>
 </tbody>
 </table>
