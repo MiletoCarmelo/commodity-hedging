@@ -68,7 +68,7 @@ Cheat sheet: [Options](Options.md).
 - [x] notebook: options on the crack spread, Kirk vs Monte Carlo, the refiner's put / collar / seagull on its margin, two deltas and correlation (notebook 12)
 - [x] notebook: situation → strategy → greeks, ten strategies, with a quiz (notebook 13)
 - [x] notebook: a day in middle office, exposure and P&L explain of a hedged cargo (notebook 14)
-- [ ] notebook: risk of an options book on the smile (vega by bucket, skew moves) (notebook 15)
+- [x] notebook: a day in middle office on an options book: greeks, vega by bucket, skew scenario, explain with vanna and volga (notebook 15)
 - [ ] market data checks: stale prices, abnormal jumps, consistency between products
 - [x] options on futures priced by `ql.VanillaOption` + `ql.BlackProcess` +
   `ql.AnalyticEuropeanEngine`, vol from a `ql.BlackVarianceSurface` when the market has one;

@@ -7,7 +7,7 @@ on:
     inputs:
       notebooks:
         description: "notebooks to run, space separated"
-        default: "14_cargo_pnl_explain"
+        default: "14_cargo_pnl_explain 15_options_book_explain"
 
 permissions:
   contents: write
