@@ -131,7 +131,7 @@ Desk practice: **vols from the options market** (implied, step 1 above), **corre
 
 ```bash
 pip install -e ".[data,notebooks]"
-# then open notebooks/02_live_pricing_yahoo.ipynb
+# then open notebooks/1_pricing/02_live_pricing_yahoo.ipynb
 ```
 
 ## Documentation
@@ -162,7 +162,11 @@ snapshot and reprice the same trade. Everything is validated at construction wit
 
 ```bash
 pip install -e ".[dev]"
-jupyter lab notebooks/   # 01: pricing walkthrough, 02: live pricing from Yahoo, 03: hedging bot
+jupyter lab notebooks/
+# 1_pricing        01-03, 05: APO pricing, live prices from Yahoo, simulated market, Monte Carlo VaR
+# 2_hedging_risk   04, 06: the delta-hedging bot, VaR of the hedged book
+# 3_options        07-13: greeks, playground, realised vs implied, strategies, smile, crack options, situations
+# 4_middle_office  14-15: a day in middle office, cargo then options book, on real prices
 pytest -q
 ```
 

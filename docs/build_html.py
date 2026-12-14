@@ -23,21 +23,25 @@ def _title(nb, fallback):
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     exporter = HTMLExporter()
-    links = []
-    for path in sorted((ROOT / "notebooks").glob("*.ipynb")):
-        nb = nbformat.read(path, as_version=4)
-        body, _ = exporter.from_notebook_node(nb)
-        (OUT / f"{path.stem}.html").write_text(body, encoding="utf-8")
-        links.append(f'<li><a href="{path.stem}.html">{path.stem[:2]} · {_title(nb, path.stem)}</a></li>')
+    sections = []
+    for folder in sorted(p for p in (ROOT / "notebooks").iterdir() if p.is_dir() and p.name[0].isdigit()):
+        links = []
+        for path in sorted(folder.glob("*.ipynb")):
+            nb = nbformat.read(path, as_version=4)
+            body, _ = exporter.from_notebook_node(nb)
+            (OUT / f"{path.stem}.html").write_text(body, encoding="utf-8")
+            links.append(f'<li><a href="{path.stem}.html">{path.stem[:2]} · {_title(nb, path.stem)}</a></li>')
+        name = folder.name.split("_", 1)[1].replace("_", " ").capitalize()
+        sections.append(f"<h2>{name}</h2><ul>{''.join(links)}</ul>")
     (OUT / "index.html").write_text(
         '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
         "<title>Notebooks</title><style>body{font-family:-apple-system,sans-serif;margin:24px;line-height:1.6}"
-        "a{text-decoration:none}li{margin:10px 0}</style></head><body><h1>Notebooks</h1><ul>"
-        + "".join(links) + "</ul></body></html>",
+        "a{text-decoration:none}li{margin:10px 0}h2{margin-top:28px}</style></head><body><h1>Notebooks</h1>"
+        + "".join(sections) + "</body></html>",
         encoding="utf-8",
     )
-    print(f"{len(links)} notebooks -> {OUT}")
+    print(f"{len(list(OUT.glob('[0-9]*.html')))} notebooks -> {OUT}")
 
 
 if __name__ == "__main__":
