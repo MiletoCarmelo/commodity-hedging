@@ -7796,7 +7796,7 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=72e3ff5a">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0ed33b27">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7815,7 +7815,7 @@ expensive.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e3547e7e">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=fe5c4e9f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7859,7 +7859,7 @@ expensive.</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1b283a91">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fe484644">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7871,7 +7871,7 @@ steep is the skew?</strong></p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=98fc33ae">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d9740240">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7888,8 +7888,11 @@ steep is the skew?</strong></p>
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 
 <span class="n">slope</span> <span class="o">=</span> <span class="n">CURVE</span><span class="p">[</span><span class="s2">"price"</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">CURVE</span><span class="p">[</span><span class="s2">"price"</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-<span class="n">shape</span> <span class="o">=</span> <span class="s2">"contango (later contracts dearer)"</span> <span class="k">if</span> <span class="n">slope</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="s2">"backwardation (later contracts cheaper)"</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">CURVE</span><span class="p">[</span><span class="s1">'contract'</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> → </span><span class="si">{</span><span class="n">CURVE</span><span class="p">[</span><span class="s1">'contract'</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">slope</span><span class="si">:</span><span class="s2">+.2f</span><span class="si">}</span><span class="s2"> $/bbl, </span><span class="si">{</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">first</span><span class="p">,</span> <span class="n">last</span> <span class="o">=</span> <span class="n">CURVE</span><span class="p">[</span><span class="s2">"contract"</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">CURVE</span><span class="p">[</span><span class="s2">"contract"</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+<span class="k">if</span> <span class="n">slope</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Backwardation: </span><span class="si">{</span><span class="n">first</span><span class="si">}</span><span class="s2"> → </span><span class="si">{</span><span class="n">last</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">slope</span><span class="si">:</span><span class="s2">+.2f</span><span class="si">}</span><span class="s2"> $/bbl. A producer selling forward today gets less than spot."</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Contango: </span><span class="si">{</span><span class="n">first</span><span class="si">}</span><span class="s2"> → </span><span class="si">{</span><span class="n">last</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">slope</span><span class="si">:</span><span class="s2">+.2f</span><span class="si">}</span><span class="s2"> $/bbl. A producer selling forward today gets more than spot."</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -7908,31 +7911,25 @@ steep is the skew?</strong></p>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>CLF27 → CLQ27: -5.07 $/bbl, backwardation (later contracts cheaper)
+<pre>Backwardation: CLF27 → CLQ27 -5.07 $/bbl. A producer selling forward today gets less than spot.
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7c7f8e08">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=36e4bab4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<ul>
-<li><strong>Backwardation</strong>: the market pays more for barrels now than later; a producer selling
-forward locks in a lower price than spot.</li>
-<li><strong>Contango</strong>: the opposite; the forward sale is better than spot.</li>
-</ul>
-<p>Either way, a producer who does not want to lock a price but wants a <strong>floor</strong> buys puts.</p>
 <h2 id="1.2-Are-options-expensive?">1.2 Are options expensive?<a class="anchor-link" href="#1.2-Are-options-expensive?">¶</a></h2><p>OVX is the 30-day implied vol of crude. Compared with its own last year, and with the vol the
 market actually realised (standard deviation of the daily returns of the front future).</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3727adb7">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=58c349e2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7954,8 +7951,11 @@ market actually realised (standard deviation of the daily returns of the front f
 <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">frameon</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 
+<span class="n">GAP</span> <span class="o">=</span> <span class="p">(</span><span class="n">ovx</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">realised</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span> <span class="o">*</span> <span class="mi">100</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"OVX today </span><span class="si">{</span><span class="n">ovx</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">: higher than </span><span class="si">{</span><span class="n">pct</span><span class="si">:</span><span class="s2">.0%</span><span class="si">}</span><span class="s2"> of the days of the last year"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"realised (1 month) </span><span class="si">{</span><span class="n">realised</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">: implied − realised = </span><span class="si">{</span><span class="p">(</span><span class="n">ovx</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">realised</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="si">:</span><span class="s2">+.1f</span><span class="si">}</span><span class="s2"> pts"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"realised (1 month) </span><span class="si">{</span><span class="n">realised</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">: implied − realised = </span><span class="si">{</span><span class="n">GAP</span><span class="si">:</span><span class="s2">+.1f</span><span class="si">}</span><span class="s2"> pts"</span><span class="p">)</span>
+<span class="n">level</span> <span class="o">=</span> <span class="s2">"expensive"</span> <span class="k">if</span> <span class="n">pct</span> <span class="o">&gt;</span> <span class="mf">0.6</span> <span class="ow">or</span> <span class="n">GAP</span> <span class="o">&gt;</span> <span class="mi">3</span> <span class="k">else</span> <span class="s2">"cheap"</span> <span class="k">if</span> <span class="n">pct</span> <span class="o">&lt;</span> <span class="mf">0.4</span> <span class="ow">and</span> <span class="n">GAP</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="s2">"fairly priced"</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"→ options look </span><span class="si">{</span><span class="n">level</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -7976,29 +7976,24 @@ market actually realised (standard deviation of the daily returns of the front f
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>OVX today 40.0%: higher than 17% of the days of the last year
 realised (1 month) 38.9%: implied − realised = +1.1 pts
+→ options look fairly priced.
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=82b0075e">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1f0796aa">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<ul>
-<li><strong>Implied above realised</strong>: options are priced for more movement than the market shows;
-buying them is expensive, <strong>selling</strong> them is paid.</li>
-<li><strong>OVX high in its own history</strong>: same conclusion. A buyer of protection wants to
-<strong>finance</strong> part of the put.</li>
-</ul>
 <h2 id="1.3-The-skew">1.3 The skew<a class="anchor-link" href="#1.3-The-skew">¶</a></h2>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=36467e65">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=25f16e0c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8013,7 +8008,7 @@ buying them is expensive, <strong>selling</strong> them is paid.</li>
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 
 <span class="n">V90</span><span class="p">,</span> <span class="n">V100</span> <span class="o">=</span> <span class="n">SURF</span><span class="o">.</span><span class="n">vol</span><span class="p">(</span><span class="n">MKT</span><span class="o">.</span><span class="n">today</span><span class="p">,</span> <span class="n">LIVE</span><span class="o">.</span><span class="n">expiry</span><span class="p">,</span> <span class="mf">0.9</span> <span class="o">*</span> <span class="n">F0</span><span class="p">),</span> <span class="n">LIVE</span><span class="o">.</span><span class="n">atm</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"put 90 %: </span><span class="si">{</span><span class="n">V90</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">   ATM: </span><span class="si">{</span><span class="n">V100</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">   → the low put carries </span><span class="si">{</span><span class="p">(</span><span class="n">V90</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">V100</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="si">:</span><span class="s2">+.1f</span><span class="si">}</span><span class="s2"> vol points more"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"put 90 %: </span><span class="si">{</span><span class="n">V90</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">   ATM: </span><span class="si">{</span><span class="n">V100</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">   → the put sold carries </span><span class="si">{</span><span class="p">(</span><span class="n">V90</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">V100</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="si">:</span><span class="s2">+.1f</span><span class="si">}</span><span class="s2"> vol points more than the put bought"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -8032,29 +8027,55 @@ buying them is expensive, <strong>selling</strong> them is paid.</li>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>put 90 %: 39.2%   ATM: 38.0%   → the low put carries +1.3 vol points more
+<pre>put 90 %: 39.2%   ATM: 38.0%   → the put sold carries +1.3 vol points more than the put bought
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=31026207">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ea3db274">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>On crude the low strikes carry a <strong>higher vol</strong> (fear of a crash). A put sold at 90 % is
-therefore <strong>rich</strong>: it pays more than a flat vol would say.</p>
-<p><strong>Conclusion of part 1.</strong> A producer who wants a floor buys a put. The more expensive the
-options (1.2) and the richer the low put (1.3), the more it pays to <strong>sell the 90 % put
-against it</strong>: the put spread. The rich put he sells pays a large part of the put he buys.</p>
+<h2 id="1.4-Conclusion">1.4 Conclusion<a class="anchor-link" href="#1.4-Conclusion">¶</a></h2>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=bcfe55b5">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Curve in </span><span class="si">{</span><span class="s1">'backwardation'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">slope</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'contango'</span><span class="si">}</span><span class="s2">, options </span><span class="si">{</span><span class="n">level</span><span class="si">}</span><span class="s2">, put 90 % </span><span class="si">{</span><span class="p">(</span><span class="n">V90</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">V100</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="si">:</span><span class="s2">+.1f</span><span class="si">}</span><span class="s2"> pts over ATM."</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"→ a producer who wants a floor buys the ATM put and sells the 90 % put against it:"</span><span class="p">,</span>
+      <span class="s2">"the skew makes the put sold pay more than a flat vol would."</span> <span class="k">if</span> <span class="n">V90</span> <span class="o">&gt;</span> <span class="n">V100</span> <span class="k">else</span> <span class="s2">"but the skew gives little back today."</span><span class="p">)</span>
+</pre></div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bc97d5da">
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Curve in backwardation, options fairly priced, put 90 % +1.3 pts over ATM.
+→ a producer who wants a floor buys the ATM put and sells the 90 % put against it: the skew makes the put sold pay more than a flat vol would.
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=31bd0af2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8064,12 +8085,12 @@ against it</strong>: the put spread. The rich put he sells pays a large part of 
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=48baec75">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=466c58dd">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">SIZE</span> <span class="o">=</span> <span class="mi">100_000</span>  <span class="c1"># bbl, 100 lots</span>
@@ -8125,24 +8146,22 @@ max gain       : 4.68 $/bbl, below 68     breakeven: 72.68
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=12a91bfc">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d1a2fba5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>The skew of 1.3 in numbers: priced on a flat vol, the spread would cost more. A desk that
-marks its options on one vol gets this wrong.</p>
 <h2 id="2.2-P&amp;L-at-expiry">2.2 P&amp;L at expiry<a class="anchor-link" href="#2.2-P&amp;L-at-expiry">¶</a></h2>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=099d0b1f">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0c57ea74">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">F</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.7</span> <span class="o">*</span> <span class="n">F0</span><span class="p">,</span> <span class="mf">1.2</span> <span class="o">*</span> <span class="n">F0</span><span class="p">,</span> <span class="mi">301</span><span class="p">)</span>
@@ -8171,7 +8190,7 @@ marks its options on one vol gets this wrong.</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b204ff75">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=22497a41">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8185,12 +8204,12 @@ marks its options on one vol gets this wrong.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c4e8e5ec">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=60b5a69a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">cargo</span> <span class="o">=</span> <span class="n">F</span> <span class="o">-</span> <span class="n">F0</span>
@@ -8216,7 +8235,7 @@ marks its options on one vol gets this wrong.</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=eb6fc770">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d13ed9bc">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8231,12 +8250,12 @@ marks its options on one vol gets this wrong.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=29b0a132">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6b56a50b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
@@ -8256,7 +8275,7 @@ marks its options on one vol gets this wrong.</p>
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[8]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[9]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -8320,7 +8339,7 @@ marks its options on one vol gets this wrong.</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=290ed111">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cb81ba17">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8332,12 +8351,12 @@ small fall.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f016ddf0">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f1822de4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">greeks</span><span class="p">(</span><span class="n">legs</span><span class="p">,</span> <span class="n">f</span><span class="p">):</span>
@@ -8382,7 +8401,7 @@ small fall.</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6a57750a">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=848d2d14">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8398,12 +8417,12 @@ futures: buy <code>−delta / 1,000</code> lots. What is left after one day:</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=89e09b23">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3e10c53c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">HEDGE_LOTS</span> <span class="o">=</span> <span class="o">-</span><span class="nb">round</span><span class="p">(</span><span class="n">DELTA0</span> <span class="o">/</span> <span class="n">LOT</span><span class="p">)</span>
@@ -8441,7 +8460,7 @@ futures: buy <code>−delta / 1,000</code> lots. What is left after one day:</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e68f4df2">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c259ffdf">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8457,12 +8476,12 @@ price, every position fully repriced one day later. The loss at the 1 % worst da
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7ad2390b">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8e42ed20">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [12]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">R</span> <span class="o">=</span> <span class="n">ret</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="o">-</span><span class="mi">250</span><span class="p">:]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
@@ -8483,38 +8502,38 @@ price, every position fully repriced one day later. The loss at the 1 % worst da
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[11]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[12]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <style type="text/css">
 </style>
-<table id="T_fb6cb">
+<table id="T_77a13">
 <thead>
 <tr>
 <th class="blank level0"> </th>
-<th class="col_heading level0 col0" id="T_fb6cb_level0_col0">VaR 99 %, $</th>
-<th class="col_heading level0 col1" id="T_fb6cb_level0_col1">worst day, $</th>
+<th class="col_heading level0 col0" id="T_77a13_level0_col0">VaR 99 %, $</th>
+<th class="col_heading level0 col1" id="T_77a13_level0_col1">worst day, $</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<th class="row_heading level0 row0" id="T_fb6cb_level0_row0">cargo alone</th>
-<td class="data row0 col0" id="T_fb6cb_row0_col0">826,077</td>
-<td class="data row0 col1" id="T_fb6cb_row0_col1">1,242,073</td>
+<th class="row_heading level0 row0" id="T_77a13_level0_row0">cargo alone</th>
+<td class="data row0 col0" id="T_77a13_row0_col0">826,077</td>
+<td class="data row0 col1" id="T_77a13_row0_col1">1,242,073</td>
 </tr>
 <tr>
-<th class="row_heading level0 row1" id="T_fb6cb_level0_row1">cargo + put spread</th>
-<td class="data row1 col0" id="T_fb6cb_row1_col0">643,520</td>
-<td class="data row1 col1" id="T_fb6cb_row1_col1">970,698</td>
+<th class="row_heading level0 row1" id="T_77a13_level0_row1">cargo + put spread</th>
+<td class="data row1 col0" id="T_77a13_row1_col0">643,520</td>
+<td class="data row1 col1" id="T_77a13_row1_col1">970,698</td>
 </tr>
 <tr>
-<th class="row_heading level0 row2" id="T_fb6cb_level0_row2">put spread alone</th>
-<td class="data row2 col0" id="T_fb6cb_row2_col0">133,058</td>
-<td class="data row2 col1" id="T_fb6cb_row2_col1">162,280</td>
+<th class="row_heading level0 row2" id="T_77a13_level0_row2">put spread alone</th>
+<td class="data row2 col0" id="T_77a13_row2_col0">133,058</td>
+<td class="data row2 col1" id="T_77a13_row2_col1">162,280</td>
 </tr>
 <tr>
-<th class="row_heading level0 row3" id="T_fb6cb_level0_row3">put spread, delta hedged</th>
-<td class="data row3 col0" id="T_fb6cb_row3_col0">494</td>
-<td class="data row3 col1" id="T_fb6cb_row3_col1">495</td>
+<th class="row_heading level0 row3" id="T_77a13_level0_row3">put spread, delta hedged</th>
+<td class="data row3 col0" id="T_77a13_row3_col0">494</td>
+<td class="data row3 col1" id="T_77a13_row3_col1">495</td>
 </tr>
 </tbody>
 </table>
@@ -8523,7 +8542,7 @@ price, every position fully repriced one day later. The loss at the 1 % worst da
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=372a9f76">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f98d7449">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
