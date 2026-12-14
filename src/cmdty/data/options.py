@@ -55,7 +55,7 @@ def load_or_fetch_chain(path: str | Path, ticker: str, target_days=(30, 60, 90, 
     return pd.read_csv(path, parse_dates=["asof", "expiry"])
 
 
-def implied_vols(chain: pd.DataFrame, rate: float = 0.04, max_spread: float = 0.5,
+def implied_vols(chain: pd.DataFrame, rate: float = 0.04, max_spread: float = 0.25,
                  moneyness: tuple[float, float] = (0.6, 1.5)) -> pd.DataFrame:
     """Black implied vol of each out-of-the-money option, from its mid price.
 
@@ -84,18 +84,40 @@ def implied_vols(chain: pd.DataFrame, rate: float = 0.04, max_spread: float = 0.
     return pd.DataFrame(out)
 
 
-def surface_from_vols(vols: pd.DataFrame, grid=None) -> VolSurface:
-    """Smile surface in moneyness (strike / forward): each expiry interpolated on one grid.
+def fit_smile(moneyness, vols, deg: int = 3, cut: float = 3.0):
+    """Smooth smile of one expiry: polynomial in log-moneyness, outliers removed.
 
-    Query it with a moneyness as the strike: surface.vol(asof, expiry, K / F).
+    Fits, drops the quotes further than `cut` robust deviations (median absolute deviation)
+    from the fit, refits, until nothing is dropped. Returns the polynomial and the mask of the
+    quotes kept: stale or illiquid quotes are the ones dropped.
+    """
+    x, v = np.log(np.asarray(moneyness, float)), np.asarray(vols, float)
+    keep = np.ones(len(x), bool)
+    while True:
+        poly = np.poly1d(np.polyfit(x[keep], v[keep], deg))
+        res = v - poly(x)
+        mad = np.median(np.abs(res[keep] - np.median(res[keep]))) * 1.4826
+        new = keep & (np.abs(res) <= cut * max(mad, 0.002))
+        if new.sum() == keep.sum() or new.sum() <= deg + 2:
+            return poly, keep
+        keep = new
+
+
+def surface_from_vols(vols: pd.DataFrame, grid=None) -> VolSurface:
+    """Smile surface in moneyness (strike / forward): each expiry fitted (fit_smile), then put on one grid.
+
+    Flat beyond the quotes of each expiry. Query it with a moneyness as the strike:
+    surface.vol(asof, expiry, K / F).
     """
     grid = np.linspace(0.7, 1.3, 25) if grid is None else np.asarray(grid)
     expiries, columns = [], []
-    for expiry, g in vols.sort_values("moneyness").groupby("expiry"):
-        if len(g) < 3:
+    for expiry, g in vols.groupby("expiry"):
+        if len(g) < 8:
             continue
+        poly, keep = fit_smile(g["moneyness"], g["vol"])
+        lo, hi = g["moneyness"][keep].min(), g["moneyness"][keep].max()
         expiries.append(ql.Date(expiry.day, expiry.month, expiry.year))
-        columns.append(np.interp(grid, g["moneyness"], g["vol"]))  # flat beyond the quotes
+        columns.append(poly(np.log(np.clip(grid, lo, hi))))
     if not expiries:
         raise ValueError("no expiry with enough quotes")
     return VolSurface(expiries=expiries, strikes=list(grid), vols=np.array(columns).T.tolist())
