@@ -9,6 +9,10 @@ from nbconvert import HTMLExporter
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs" / "html"
+# phones: wrap long code lines instead of a horizontal scroll that a touch screen cannot reach
+MOBILE = ('<meta name="viewport" content="width=device-width, initial-scale=1">'
+          "<style>.jp-InputArea pre, .highlight pre, .jp-OutputArea pre "
+          "{white-space: pre-wrap !important; word-break: break-word;}</style>")
 
 
 def _title(nb, fallback):
@@ -29,6 +33,7 @@ def main():
         for path in sorted(folder.glob("*.ipynb")):
             nb = nbformat.read(path, as_version=4)
             body, _ = exporter.from_notebook_node(nb)
+            body = body.replace("</head>", MOBILE + "</head>", 1)
             (OUT / f"{path.stem}.html").write_text(body, encoding="utf-8")
             links.append(f'<li><a href="{path.stem}.html">{path.stem[:2]} · {_title(nb, path.stem)}</a></li>')
         name = folder.name.split("_", 1)[1].replace("_", " ").capitalize()
