@@ -6,6 +6,8 @@
 #   m1_last : last business day of the month before delivery
 #   m2_last : last business day of the second month before delivery
 #   wti     : 3 business days before the 25th of the month before delivery
+#
+# yahoo: ticker root and exchange suffix on Yahoo Finance, factor to $/bbl
 
 BRENT:
   contract: ICE Brent Crude
@@ -13,6 +15,7 @@ BRENT:
   symbol: B
   lot_size: 1000          # bbl
   expiry: m2_last
+  yahoo: {root: BZ, exchange: NYM, factor: 1}   # NYMEX Brent (financial), ICE Brent is not on Yahoo
 
 WTI:
   contract: NYMEX Light Sweet Crude (WTI)
@@ -20,6 +23,7 @@ WTI:
   symbol: CL
   lot_size: 1000          # bbl
   expiry: wti
+  yahoo: {root: CL, exchange: NYM, factor: 1}
 
 HO:
   contract: NYMEX NY Harbor ULSD
@@ -27,3 +31,4 @@ HO:
   symbol: HO
   lot_size: 1000          # bbl (42 000 gal)
   expiry: m1_last
+  yahoo: {root: HO, exchange: NYM, factor: 42}  # quoted in $/gal on Yahoo
