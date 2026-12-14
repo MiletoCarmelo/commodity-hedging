@@ -24,10 +24,13 @@ jobs:
         run: pip install -e ".[data,notebooks]" nbconvert ipykernel
       - name: Run the notebooks (downloads the prices on the first run)
         run: |
+          failed=""
           for nb in ${{ inputs.notebooks }}; do
             path=$(find notebooks -name "$nb.ipynb")
-            (cd "$(dirname "$path")" && jupyter nbconvert --to notebook --execute --inplace "$(basename "$path")")
+            (cd "$(dirname "$path")" && jupyter nbconvert --to notebook --execute --inplace "$(basename "$path")") \
+              || failed="$failed $nb"
           done
+          echo "FAILED=$failed" >> "$GITHUB_ENV"
       - name: Export to HTML
         run: python docs/build_html.py
       - name: Commit
@@ -37,3 +40,6 @@ jobs:
           git add data/market notebooks docs/html
           git diff --cached --quiet || git commit -m "market data: real prices, notebooks and HTML"
           git push
+      - name: Fail if a notebook failed
+        if: env.FAILED != ''
+        run: echo "failed:$FAILED" && exit 1
