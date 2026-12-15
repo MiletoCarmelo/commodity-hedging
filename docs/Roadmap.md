@@ -116,3 +116,10 @@ on real prices, then the questions a risk and portfolio desk asks of it.
       strategies (R89) — skeleton in `notebooks/backlog/`
 - [ ] market-driven scenarios and geopolitical risk: plausible stress scenarios built from the
       data (R97, R103)
+
+## 8. From the FRM Part II map (see `FRM_coverage.md`)
+
+- [ ] VaR toolkit on real prices: ES, non-parametric variants, EVT tails, backtesting (Book 1 R1–4, 7)
+- [ ] correlation and hedge ratios: correlations through time, regression hedge, PCA of the curve (R9, R11)
+- [ ] counterparty risk of client deals: exposure, PFE, collateral, CVA, wrong-way risk (Book 2 R33–39)
+- [ ] liquidity of the hedges: margin calls, liquidity stress test, LVaR, inventory financing (Book 4)
