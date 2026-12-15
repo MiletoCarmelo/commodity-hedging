@@ -71,31 +71,39 @@ def futures_market(underlying: str, data_dir: str | Path, min_days: int = 80, sm
     return LiveMarket(underlying, today, label, f"{y}-{m:02d}", expiry, forward, atm, market)
 
 
-def futures_curve(live: LiveMarket, data_dir: str | Path, n: int = 8) -> pd.DataFrame:
-    """Settlements of the first `n` contracts on the chain date ($/bbl), read from Yahoo once.
+def curve_on(underlying: str, date: ql.Date, data_dir: str | Path, n: int = 8) -> pd.DataFrame:
+    """Settlements of the first `n` contracts of `underlying` on `date` ($/bbl), read from Yahoo once.
 
-    Contracts Yahoo does not have are skipped.
+    Contracts Yahoo does not have (or has no price for on that day) are skipped.
     """
-    path = Path(data_dir) / f"{live.underlying}_curve.csv"
+    path = Path(data_dir) / f"{underlying}_curve_{date.ISO()}.csv"
     if not path.exists():
-        yahoo, client = futures_spec(live.underlying)["yahoo"], YahooFinanceClient()
-        asof = pd.Timestamp(live.today.year(), live.today.month(), live.today.dayOfMonth())
-        y, m = front_contract(live.underlying, live.today)
+        yahoo, client = futures_spec(underlying)["yahoo"], YahooFinanceClient()
+        asof = pd.Timestamp(date.year(), date.month(), date.dayOfMonth())
+        y, m = front_contract(underlying, date)
         rows = []
         for _ in range(n):
-            label = contract_label(live.underlying, y, m)
+            label = contract_label(underlying, y, m)
             try:
                 px = client.history(YahooFinanceClient.futures_ticker(yahoo["root"], y, m, yahoo["exchange"]),
                                     (asof - pd.Timedelta(days=10)).date(), (asof + pd.Timedelta(days=1)).date())
                 px.index = px.index.tz_localize(None)
-                rows.append({"contract": label, "expiry": expiry_date(live.underlying, y, m).ISO(),
+                rows.append({"contract": label, "expiry": expiry_date(underlying, y, m).ISO(),
                              "price": float(px.loc[:asof, "close"].iloc[-1]) * yahoo["factor"]})
             except (YahooFinanceError, IndexError):
                 pass
             y, m = (y + 1, 1) if m == 12 else (y, m + 1)
         path.parent.mkdir(parents=True, exist_ok=True)
-        pd.DataFrame(rows).to_csv(path, index=False)
+        pd.DataFrame(rows, columns=["contract", "expiry", "price"]).to_csv(path, index=False)
     return pd.read_csv(path)
+
+
+def futures_curve(live: LiveMarket, data_dir: str | Path, n: int = 8) -> pd.DataFrame:
+    """The curve of `live`'s underlying on the chain date (see curve_on)."""
+    old = Path(data_dir) / f"{live.underlying}_curve.csv"  # file name before curve_on
+    if old.exists():
+        return pd.read_csv(old)
+    return curve_on(live.underlying, live.today, data_dir, n)
 
 
 def history(live: LiveMarket, data_dir: str | Path, days: int = 400) -> pd.DataFrame:
