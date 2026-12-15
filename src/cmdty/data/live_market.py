@@ -71,31 +71,69 @@ def futures_market(underlying: str, data_dir: str | Path, min_days: int = 80, sm
     return LiveMarket(underlying, today, label, f"{y}-{m:02d}", expiry, forward, atm, market)
 
 
-def curve_on(underlying: str, date: ql.Date, data_dir: str | Path, n: int = 8) -> pd.DataFrame:
-    """Settlements of the first `n` contracts of `underlying` on `date` ($/bbl), read from Yahoo once.
+def _months(y: int, m: int, n: int):
+    for _ in range(n):
+        yield y, m
+        y, m = (y + 1, 1) if m == 12 else (y, m + 1)
 
-    Contracts Yahoo does not have (or has no price for on that day) are skipped.
+
+def listed_contracts(underlying: str, data_dir: str | Path, days: int = 420) -> pd.DataFrame:
+    """Daily settlements ($/bbl) of the contracts listed today, one column each (e.g. CLF27).
+
+    Yahoo keeps no expired contract: a past curve can only use the contracts still listed.
+    Read from Yahoo once, saved to `{underlying}_contracts.csv`.
+    """
+    path = Path(data_dir) / f"{underlying}_contracts.csv"
+    if not path.exists():
+        yahoo, client = futures_spec(underlying)["yahoo"], YahooFinanceClient()
+        today = pd.Timestamp.today().normalize()
+        cols = {}
+        for y, m in _months(*front_contract(underlying, ql.Date.todaysDate()), 24):
+            try:
+                px = client.history(YahooFinanceClient.futures_ticker(yahoo["root"], y, m, yahoo["exchange"]),
+                                    (today - pd.Timedelta(days=days)).date(), (today + pd.Timedelta(days=1)).date())
+            except YahooFinanceError:
+                continue
+            px.index = px.index.tz_localize(None)
+            cols[contract_label(underlying, y, m)] = px["close"] * yahoo["factor"]
+        out = pd.DataFrame(cols).sort_index()
+        out.index.name = "date"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        out.to_csv(path)
+    return pd.read_csv(path, index_col="date", parse_dates=["date"])
+
+
+def curve_on(underlying: str, date: ql.Date, data_dir: str | Path, n: int = 8) -> pd.DataFrame:
+    """The curve on a past `date`: the front (continuous future) then the next listed contracts.
+
+    The contracts in between, expired since, are missing: use curve_slope, not the row count.
     """
     path = Path(data_dir) / f"{underlying}_curve_{date.ISO()}.csv"
     if not path.exists():
-        yahoo, client = futures_spec(underlying)["yahoo"], YahooFinanceClient()
+        yahoo = futures_spec(underlying)["yahoo"]
         asof = pd.Timestamp(date.year(), date.month(), date.dayOfMonth())
+        front = load_or_fetch(Path(data_dir) / f"{underlying}_history.csv",
+                              {"front": f"{yahoo['root']}=F", "OVX": "^OVX"},
+                              start=(asof - pd.Timedelta(days=400)).date(),
+                              end=pd.Timestamp.today().date())["front_close"].loc[:asof]
+        listed = listed_contracts(underlying, data_dir).loc[asof - pd.Timedelta(days=7):asof]
         y, m = front_contract(underlying, date)
-        rows = []
-        for _ in range(n):
+        rows = [{"contract": contract_label(underlying, y, m), "expiry": expiry_date(underlying, y, m).ISO(),
+                 "price": float(front.iloc[-1]) * yahoo["factor"]}]
+        for y, m in list(_months(y, m, 48))[1:]:
             label = contract_label(underlying, y, m)
-            try:
-                px = client.history(YahooFinanceClient.futures_ticker(yahoo["root"], y, m, yahoo["exchange"]),
-                                    (asof - pd.Timedelta(days=10)).date(), (asof + pd.Timedelta(days=1)).date())
-                px.index = px.index.tz_localize(None)
+            if label in listed and listed[label].notna().any() and len(rows) < n:
                 rows.append({"contract": label, "expiry": expiry_date(underlying, y, m).ISO(),
-                             "price": float(px.loc[:asof, "close"].iloc[-1]) * yahoo["factor"]})
-            except (YahooFinanceError, IndexError):
-                pass
-            y, m = (y + 1, 1) if m == 12 else (y, m + 1)
+                             "price": float(listed[label].dropna().iloc[-1])})
         path.parent.mkdir(parents=True, exist_ok=True)
         pd.DataFrame(rows, columns=["contract", "expiry", "price"]).to_csv(path, index=False)
     return pd.read_csv(path)
+
+
+def curve_slope(curve: pd.DataFrame) -> float:
+    """Slope from the first to the last contract, % per month (negative: backwardation)."""
+    days = (pd.Timestamp(curve["expiry"].iloc[-1]) - pd.Timestamp(curve["expiry"].iloc[0])).days
+    return float(curve["price"].iloc[-1] / curve["price"].iloc[0] - 1) / (days / 30.4) if days > 0 else 0.0
 
 
 def futures_curve(live: LiveMarket, data_dir: str | Path, n: int = 8) -> pd.DataFrame:
@@ -126,8 +164,7 @@ def market_state(live: LiveMarket, data_dir: str | Path) -> dict:
     - skew: vol of the 90 % put minus the ATM vol, at the option expiry of `live`.
     """
     curve = futures_curve(live, data_dir)
-    months = len(curve) - 1
-    roll = float((curve["price"].iloc[-1] / curve["price"].iloc[0] - 1) / months) if months else 0.0
+    roll = curve_slope(curve)
     hist = history(live, data_dir)
     ovx = hist["OVX_close"] / 100
     ret = np.log(hist["front_close"]).diff().dropna()
