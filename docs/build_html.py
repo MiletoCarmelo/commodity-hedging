@@ -33,12 +33,12 @@ def main():
         for path in sorted(folder.glob("*.ipynb")):
             nb = nbformat.read(path, as_version=4)
             if not any(c.cell_type == "code" for c in nb.cells):  # skeleton, still to build
-                links.append(f'<li style="color:#999">{path.stem[:2]} · {_title(nb, path.stem)} (to build)</li>')
+                links.append(f'<li style="color:#999">{path.stem.split('_')[0]} · {_title(nb, path.stem)} (to build)</li>')
                 continue
             body, _ = exporter.from_notebook_node(nb)
             body = body.replace("</head>", MOBILE + "</head>", 1)
             (OUT / f"{path.stem}.html").write_text(body, encoding="utf-8")
-            links.append(f'<li><a href="{path.stem}.html">{path.stem[:2]} · {_title(nb, path.stem)}</a></li>')
+            links.append(f'<li><a href="{path.stem}.html">{path.stem.split('_')[0]} · {_title(nb, path.stem)}</a></li>')
         name = folder.name.split("_", 1)[1].replace("_", " ").capitalize()
         sections.append(f"<h2>{name}</h2><ul>{''.join(links)}</ul>")
     (OUT / "index.html").write_text(
