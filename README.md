@@ -167,7 +167,9 @@ jupyter lab notebooks/
 # 2_hedging_risk   04, 06: the delta-hedging bot, VaR of the hedged book
 # 3_options        07-13: greeks, playground, realised vs implied, strategies, smile, crack options, situations
 # 4_middle_office  14-15: a day in middle office, cargo then options book, on real prices
-# 5_strategies     16-: one strategy per notebook, on the real WTI future and USO smile
+# 5_strategies     16-26: one strategy per notebook, on the real futures and USO smile
+# 6_portfolio_risk 27-33: VaR and ES of a book, correlations, portfolio VaR, risk budgeting, factors
+# 7_stress_backtesting 34-38: non-parametric VaR, EVT, backtesting, stress correlations, scenarios
 pytest -q
 ```
 

@@ -109,11 +109,11 @@ on real prices, then the questions a risk and portfolio desk asks of it.
       effect of correlation (R87) — next, after the strategies
 - [ ] risk budgeting: a VaR limit split between books, who uses how much, monitoring (R88) — next
 - [ ] portfolio construction: mean-variance under constraints, transaction costs, no-trade
-      region for rebalancing (R86) — skeleton in `notebooks/backlog/`
+      region for rebalancing (R86) — skeleton in `notebooks/6_portfolio_risk/`
 - [ ] commodity factors: carry (roll yield from the curve), momentum, value on WTI, HO, Brent
-      futures (R83–85) — skeleton in `notebooks/backlog/`
+      futures (R83–85) — skeleton in `notebooks/6_portfolio_risk/`
 - [ ] performance evaluation: Sharpe, information ratio, alpha, attribution of the factor
-      strategies (R89) — skeleton in `notebooks/backlog/`
+      strategies (R89) — skeleton in `notebooks/6_portfolio_risk/`
 - [ ] market-driven scenarios and geopolitical risk: plausible stress scenarios built from the
       data (R97, R103)
 

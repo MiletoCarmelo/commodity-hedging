@@ -54,11 +54,11 @@ What the repo covers of each reading, and what is worth coding for a commodity t
 
 | R | Topic | | Where / what to add |
 |---|---|---|---|
-| 83–85 | Factors: carry, momentum, value | ❌ | skeleton in `notebooks/backlog/commodity_factors` |
-| 86 | Portfolio construction | ❌ | skeleton in `notebooks/backlog/portfolio_construction` |
-| 87 | Portfolio VaR: marginal, component, incremental | ❌ | next after the strategies |
-| 88 | Risk budgeting | ❌ | next after the strategies |
-| 89 | Performance evaluation | ❌ | skeleton in `notebooks/backlog/performance_evaluation` |
+| 83–85 | Factors: carry, momentum, value | ❌ | skeleton: 32 |
+| 86 | Portfolio construction | ❌ | skeleton: 31 |
+| 87 | Portfolio VaR: marginal, component, incremental | ❌ | skeleton: 29 |
+| 88 | Risk budgeting | ❌ | skeleton: 30 |
+| 89 | Performance evaluation | ❌ | skeleton: 33 |
 | 97, 103 | Market-driven scenarios, geopolitical risk | ❌ | plausible stress scenarios |
 | 90–96, 98–102, 104–107 | Hedge funds, private markets, due diligence, AI, crypto, policy | ⚪ | |
 

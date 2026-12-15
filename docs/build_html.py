@@ -32,6 +32,9 @@ def main():
         links = []
         for path in sorted(folder.glob("*.ipynb")):
             nb = nbformat.read(path, as_version=4)
+            if not any(c.cell_type == "code" for c in nb.cells):  # skeleton, still to build
+                links.append(f'<li style="color:#999">{path.stem[:2]} · {_title(nb, path.stem)} (to build)</li>')
+                continue
             body, _ = exporter.from_notebook_node(nb)
             body = body.replace("</head>", MOBILE + "</head>", 1)
             (OUT / f"{path.stem}.html").write_text(body, encoding="utf-8")
