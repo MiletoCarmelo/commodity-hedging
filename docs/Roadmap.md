@@ -99,3 +99,20 @@ and the risk between contract months (calendar spreads, butterflies) needs a cur
 
 Turn the hedging bot into the execution engine of a rules-based strategy, for example trading
 implied against realised volatility. Needs market option prices for the implied side.
+
+## 7. Portfolio risk and investment management (FRM Part II, Book 5)
+
+One book that gathers the strategies of `5_strategies` (cargo, put spread, call spread, collar…)
+on real prices, then the questions a risk and portfolio desk asks of it.
+
+- [ ] portfolio VaR: individual, diversified, marginal, component and incremental VaR; the
+      effect of correlation (R87) — next, after the strategies
+- [ ] risk budgeting: a VaR limit split between books, who uses how much, monitoring (R88) — next
+- [ ] portfolio construction: mean-variance under constraints, transaction costs, no-trade
+      region for rebalancing (R86) — skeleton in `notebooks/backlog/`
+- [ ] commodity factors: carry (roll yield from the curve), momentum, value on WTI, HO, Brent
+      futures (R83–85) — skeleton in `notebooks/backlog/`
+- [ ] performance evaluation: Sharpe, information ratio, alpha, attribution of the factor
+      strategies (R89) — skeleton in `notebooks/backlog/`
+- [ ] market-driven scenarios and geopolitical risk: plausible stress scenarios built from the
+      data (R97, R103)
