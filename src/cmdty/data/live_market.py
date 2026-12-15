@@ -10,6 +10,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import QuantLib as ql
 
@@ -107,3 +108,32 @@ def history(live: LiveMarket, data_dir: str | Path, days: int = 400) -> pd.DataF
     px = px.loc[:asof]
     px["front_close"] *= yahoo["factor"]
     return px
+
+
+def market_state(live: LiveMarket, data_dir: str | Path) -> dict:
+    """Three stress signals of one market on the chain date: curve, vol level, skew.
+
+    - roll: slope of the curve, % per month (negative: backwardation);
+    - vol: OVX against its last year (percentile) and the ATM option vol against the realised vol;
+    - skew: vol of the 90 % put minus the ATM vol, at the option expiry of `live`.
+    """
+    curve = futures_curve(live, data_dir)
+    months = len(curve) - 1
+    roll = float((curve["price"].iloc[-1] / curve["price"].iloc[0] - 1) / months) if months else 0.0
+    hist = history(live, data_dir)
+    ovx = hist["OVX_close"] / 100
+    ret = np.log(hist["front_close"]).diff().dropna()
+    realised = float(ret.iloc[-21:].std() * np.sqrt(252))
+    surf = live.market.vol_surfaces[live.underlying]
+    skew = surf.vol(live.today, live.expiry, 0.9 * live.forward) - live.atm
+    return {"underlying": live.underlying, "contract": live.label, "roll %/month": roll,
+            "OVX": float(ovx.iloc[-1]), "OVX percentile": float((ovx < ovx.iloc[-1]).mean()),
+            "ATM vol": live.atm, "realised 1m": realised, "implied − realised": live.atm - realised,
+            "skew 90 % − ATM": skew}
+
+
+def stress_flags(state: dict, roll=-0.02, ovx_pct=0.8, gap=0.05, skew=0.04) -> dict:
+    """Which signals are in stress, with the thresholds used (defaults: rules of thumb)."""
+    return {"curve": bool(state["roll %/month"] < roll),
+            "vol level": bool(state["OVX percentile"] > ovx_pct or state["implied − realised"] > gap),
+            "skew": bool(state["skew 90 % − ATM"] > skew)}
