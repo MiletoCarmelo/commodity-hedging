@@ -123,3 +123,13 @@ on real prices, then the questions a risk and portfolio desk asks of it.
 - [ ] correlation and hedge ratios: correlations through time, regression hedge, PCA of the curve (R9, R11)
 - [ ] counterparty risk of client deals: exposure, PFE, collateral, CVA, wrong-way risk (Book 2 R33–39)
 - [ ] liquidity of the hedges: margin calls, liquidity stress test, LVaR, inventory financing (Book 4)
+
+## Order agreed (December 2026)
+
+1. Strategies, one notebook each (`5_strategies`): put spread ✅, call spread ✅, collar, risk
+   reversal, seagull, covered call/put, straddle/strangle, butterfly, iron condor, ratio, calendar.
+2. Portfolio risk on a book of these strategies: VaR and ES (R1), mapping in delta and gamma
+   (R5), correlations (R8), portfolio VaR (R87), risk budgeting (R88), then construction (R86),
+   factors (R83–85) and performance (R89).
+3. Stress tests and backtesting: non-parametric VaR (R2), EVT (R3), backtesting (R4, R7),
+   correlations in stress (R9), market-driven scenarios (R97).
