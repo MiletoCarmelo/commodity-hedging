@@ -7818,7 +7818,7 @@ vols move (vega, bucket by bucket), and what does one more day cost (theta)?</st
 volatility index (^OVX)</strong>, an implied vol of crude, from Yahoo Finance; saved once to
 <code>data/market/nb15_cl.csv</code>. <strong>The smile</strong>: options on crude futures are not on Yahoo, so the
 term structure and the shape of the smile come from the real <strong>USO options</strong> of notebook 11
-(<code>data/market/uso_chain.csv</code>), and the daily level from OVX.</p>
+(<code>data/market/nb15_uso_chain.csv</code>), and the daily level from OVX.</p>
 <p>k−1 = Monday 7 December 2026, k = Tuesday 8 December 2026, as in notebook 14.</p>
 </div>
 </div>
@@ -8054,7 +8054,7 @@ shape for k−1 and k.</p>
 <div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">CHAIN</span> <span class="o">=</span> <span class="n">load_or_fetch_chain</span><span class="p">(</span><span class="s2">"../../data/market/uso_chain.csv"</span><span class="p">,</span> <span class="s2">"USO"</span><span class="p">)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">CHAIN</span> <span class="o">=</span> <span class="n">load_or_fetch_chain</span><span class="p">(</span><span class="s2">"../../data/market/nb15_uso_chain.csv"</span><span class="p">,</span> <span class="s2">"USO"</span><span class="p">)</span>
 <span class="n">USO</span> <span class="o">=</span> <span class="n">surface_from_vols</span><span class="p">(</span><span class="n">implied_vols</span><span class="p">(</span><span class="n">CHAIN</span><span class="p">))</span>
 <span class="n">ASOF</span> <span class="o">=</span> <span class="n">CHAIN</span><span class="p">[</span><span class="s2">"asof"</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
 <span class="n">USO_QL</span> <span class="o">=</span> <span class="n">USO</span><span class="o">.</span><span class="n">to_ql</span><span class="p">(</span><span class="n">ql</span><span class="o">.</span><span class="n">Date</span><span class="p">(</span><span class="n">ASOF</span><span class="o">.</span><span class="n">day</span><span class="p">,</span> <span class="n">ASOF</span><span class="o">.</span><span class="n">month</span><span class="p">,</span> <span class="n">ASOF</span><span class="o">.</span><span class="n">year</span><span class="p">))</span>
