@@ -8,6 +8,10 @@ on:
       notebooks:
         description: "notebooks to run, space separated (all = the list below)"
         default: "all"
+      refresh:
+        description: "refresh: download today's market again (smile, history, curve, contracts)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -22,6 +26,13 @@ jobs:
           python-version: "3.12"
       - name: Install
         run: pip install -e ".[data,notebooks]" nbconvert ipykernel
+      - name: Refresh today's market
+        if: inputs.refresh
+        run: |
+          cd data/market
+          rm -f uso_chain.csv uso_history.csv *_history.csv *_contracts.csv WTI_curve.csv HO_curve.csv BRENT_curve.csv
+          rm -f [A-Z][A-Z][FGHJKMNQUVXZ][0-9][0-9].csv
+          ls
       - name: Run the notebooks (downloads the prices on the first run)
         run: |
           failed=""
