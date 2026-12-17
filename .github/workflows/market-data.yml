@@ -38,7 +38,7 @@ jobs:
           failed=""
           list="${{ inputs.notebooks }}"
           if [ -z "$list" ] || [ "$list" = "all" ]; then
-            list="11_vol_smile 11b_real_smile_uso 14_cargo_pnl_explain 15_options_book_explain 15b_market_state 16_put_spread 17_call_spread 18_collar"
+            list="11_vol_smile 11b_real_smile_uso 14_cargo_pnl_explain 15_options_book_explain 15b_market_state 16_put_spread 17_call_spread 18_collar 19_risk_reversal"
           fi
           for nb in $list; do
             path=$(find notebooks -name "$nb.ipynb")
